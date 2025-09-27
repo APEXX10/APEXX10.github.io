@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+	<meta charset="UTF-8"> 
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>จีบแฟน</title>
+	<style>
+		body {
+			background: linear-gradient(120deg, #f9d6e5 0%, #f6f1d3 40%, #ffe6fa 100%);
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			font-family: 'Kanit', sans-serif;
+			overflow: hidden;
+		}
+		   .container {
+			   background: rgba(255,255,255,0.95);
+			   border-radius: 32px;
+			   box-shadow: 0 12px 48px 0 #ffb6c1cc, 0 2px 8px #fff8;
+			   padding: 48px 36px 40px 36px;
+			   text-align: center;
+			   max-width: 400px;
+			   position: relative;
+			   border: 3px solid #ffe6fa;
+			   backdrop-filter: blur(2px);
+		   }
+		h1 {
+			color: #e75480;
+			font-size: 2.5rem;
+			margin-bottom: 18px;
+			text-shadow: 0 2px 12px #ffb6c1, 0 1px 0 #fff;
+			letter-spacing: 2px;
+		}
+		.question {
+			font-size: 1.4rem;
+			margin-bottom: 36px;
+			color: #e75480;
+			text-shadow: 0 1px 8px #fff6, 0 1px 0 #fff;
+			font-weight: 600;
+		}
+		.btns {
+			display: flex;
+			gap: 32px;
+			justify-content: center;
+			margin-bottom: 10px;
+		}
+		.love-btn, .no-btn {
+			padding: 16px 38px;
+			font-size: 1.25rem;
+			border: none;
+			border-radius: 40px;
+			cursor: pointer;
+			transition: all 0.25s cubic-bezier(.68,-0.55,.27,1.55);
+			font-family: inherit;
+			font-weight: 600;
+			box-shadow: 0 2px 12px #ffb6c1a0, 0 1.5px 0 #fff8;
+			position: relative;
+		}
+		.love-btn {
+			background: linear-gradient(90deg, #ffb6c1 0%, #ff69b4 100%);
+			color: #fff;
+			box-shadow: 0 4px 24px #ffb6c1a0, 0 0 16px 4px #ff69b4a0;
+			text-shadow: 0 1px 8px #fff8;
+			border: 2.5px solid #fff6;
+			filter: drop-shadow(0 0 8px #ffb6c1cc);
+			animation: glowLove 2s infinite alternate;
+		}
+		.no-btn {
+			background: #fff;
+			color: #e75480;
+			border: 2.5px solid #e75480;
+			box-shadow: 0 2px 12px #ffb6c1a0, 0 1.5px 0 #fff8;
+			filter: drop-shadow(0 0 4px #ffb6c1cc);
+		}
+		@keyframes glowLove {
+			0% { box-shadow: 0 4px 24px #ffb6c1a0, 0 0 16px 4px #ff69b4a0; }
+			100% { box-shadow: 0 4px 32px #ff69b4cc, 0 0 32px 8px #ffb6c1cc; }
+		}
+		.cute-message {
+			position: absolute;
+			left: 50%;
+			top: 0;
+			transform: translate(-50%, -120%);
+			min-width: 220px;
+			margin-top: 0;
+			font-size: 1.7rem;
+			color: #e75480;
+			animation: pop 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+			z-index: 10;
+			pointer-events: none;
+			text-shadow: 0 2px 12px #fff, 0 1px 0 #ffb6c1;
+			font-weight: bold;
+			filter: drop-shadow(0 0 8px #ffb6c1cc);
+			background: linear-gradient(90deg, #fff6, #ffe6fa 80%);
+			border-radius: 18px;
+			padding: 8px 18px;
+			border: 2px solid #ffb6c1;
+			box-shadow: 0 2px 12px #ffb6c1a0;
+		}
+		@keyframes pop {
+			0% { transform: scale(0.5); opacity: 0; }
+			80% { transform: scale(1.2); opacity: 1; }
+			100% { transform: scale(1); }
+		}
+		.hearts {
+			position: fixed;
+			left: 0; top: 0; width: 100vw; height: 100vh;
+			pointer-events: none;
+			z-index: 10;
+		}
+		.heart {
+			position: absolute;
+			width: 36px; height: 36px;
+			background: url('https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/2764.png') no-repeat center/contain;
+			opacity: 0.9;
+			animation: floatUp 2.5s linear forwards;
+			filter: drop-shadow(0 0 8px #ffb6c1cc);
+		}
+	   /* Glitter effect */
+	   .glitter {
+		   position: fixed;
+		   pointer-events: none;
+		   left: 0; top: 0; width: 100vw; height: 100vh;
+		   z-index: 20;
+	   }
+	   .glitter-dot {
+		   position: absolute;
+		   width: 8px; height: 8px;
+		   border-radius: 50%;
+		   background: radial-gradient(circle, #fff 60%, #ffe6fa 100%);
+		   opacity: 0.7;
+		   animation: glitterPop 1.5s linear forwards;
+	   }
+	   @keyframes glitterPop {
+		   0% { transform: scale(0.5); opacity: 0; }
+		   60% { opacity: 1; }
+		   100% { transform: scale(1.2); opacity: 0; }
+	   }
+		@keyframes floatUp {
+			0% { transform: translateY(0) scale(1); opacity: 1; }
+			80% { opacity: 1; }
+			100% { transform: translateY(-200px) scale(1.3); opacity: 0; }
+		}
+	</style>
+	<!-- Responsive CSS -->
+	<style>
+	@media (max-width: 600px) {
+	  .container {
+	    max-width: 98vw;
+	    padding: 20px 4vw 20px 4vw;
+	    border-radius: 18px;
+	  }
+	  h1 {
+	    font-size: 1.5rem;
+	    margin-bottom: 12px;
+	  }
+	  .question {
+	    font-size: 1.05rem;
+	    margin-bottom: 20px;
+	  }
+	  .btns {
+	    flex-direction: column;
+	    gap: 16px;
+	  }
+	  .love-btn, .no-btn {
+	    width: 100%;
+	    padding: 12px 0;
+	    font-size: 1rem;
+	  }
+	  .cute-message {
+	    font-size: 1.1rem;
+	    min-width: 120px;
+	    padding: 6px 8px;
+	  }
+	}
+	</style>
+</head>
+<body>
+   <div class="container">
+	   <h1>จีบคุณ</h1>
+	   <div class="question">รักเค้ามั้ย? 🥺💕</div>
+	   <div class="btns">
+		   <button class="love-btn" id="loveBtn">รัก</button>
+		   <button class="no-btn" id="noBtn">ไม่รัก</button>
+	   </div>
+	   <div class="cute-message" id="cuteMsg" style="display:none;"></div>
+   </div>
+   <div class="hearts" id="hearts"></div>
+   <div class="glitter" id="glitter"></div>
+   <script>
+   const loveBtn = document.getElementById('loveBtn');
+   const noBtn = document.getElementById('noBtn');
+   const cuteMsg = document.getElementById('cuteMsg');
+   const hearts = document.getElementById('hearts');
+   const glitter = document.getElementById('glitter');
+   let loveBtnScale = 1;
+
+   loveBtn.addEventListener('click', () => {
+	   cuteMsg.innerHTML = 'เย้~ รักเหมือนกันน้าาา! <br> <span style="font-size:2.5rem;">💖💖💖</span>';
+	   cuteMsg.style.display = 'block';
+	   createHearts(20);
+	   createGlitter(30);
+   });
+
+   noBtn.addEventListener('click', () => {
+	   cuteMsg.innerHTML = 'ทำไมไม่รัก <span style="font-size:2.5rem;">😡</span>';
+	   cuteMsg.style.display = 'block';
+	   loveBtnScale += 0.25;
+	   loveBtn.style.transform = `scale(${loveBtnScale})`;
+	   loveBtn.style.zIndex = 2;
+	   loveBtn.focus();
+	   createGlitter(10);
+   });
+
+   function createHearts(num) {
+	   for(let i=0;i<num;i++) {
+		   const heart = document.createElement('div');
+		   heart.className = 'heart';
+		   heart.style.left = Math.random()*90+5 + 'vw';
+		   heart.style.top = (60+Math.random()*20) + 'vh';
+		   heart.style.animationDelay = (Math.random()*0.7)+'s';
+		   hearts.appendChild(heart);
+		   setTimeout(()=>heart.remove(), 2500);
+	   }
+   }
+
+   function createGlitter(num) {
+	   for(let i=0;i<num;i++) {
+		   const dot = document.createElement('div');
+		   dot.className = 'glitter-dot';
+		   dot.style.left = Math.random()*100 + 'vw';
+		   dot.style.top = Math.random()*100 + 'vh';
+		   dot.style.animationDelay = (Math.random()*0.7)+'s';
+		   glitter.appendChild(dot);
+		   setTimeout(()=>dot.remove(), 1500);
+	   }
+   }
+   </script>
+</body>
+</html>
